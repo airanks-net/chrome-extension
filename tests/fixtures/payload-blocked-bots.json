@@ -1,0 +1,35 @@
+{
+  "data": {
+    "type": "domain",
+    "hostname": "gatekept.example",
+    "tracked": true,
+    "air_score": 3,
+    "percentile": 0.211,
+    "occurrences": 15,
+    "phrases_count": 4,
+    "brands_count": 9,
+    "summary": "Gatekept.example is a members-only industry directory that keeps most of its listings behind a login wall and offers little publicly accessible content beyond a landing page.",
+    "summary_generated_at": "2026-08-11T22:00:00+00:00",
+    "ai_files": {
+      "status": "checked",
+      "llms_txt": false,
+      "llms_full_txt": false,
+      "ai_txt": false,
+      "ai_plugin_json": false,
+      "sitemap_xml": true,
+      "robots_txt": true,
+      "robots_ai_agents": {
+        "GPTBot": "blocked",
+        "OAI-SearchBot": "blocked",
+        "ClaudeBot": "blocked",
+        "PerplexityBot": "partial",
+        "Google-Extended": "blocked"
+      },
+      "json_ld": false,
+      "json_ld_types": null,
+      "checked_at": "2026-08-12T09:15:00+00:00"
+    },
+    "scores_computed_at": "2026-08-12T09:00:00+00:00"
+  },
+  "meta": { "dataset_version": "v-cobalt" }
+}

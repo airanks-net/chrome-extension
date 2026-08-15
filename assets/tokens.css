@@ -1,0 +1,133 @@
+/*
+ * AIR Toolbar design tokens (design.md §🎨).
+ * Dark is the default palette; light overrides via prefers-color-scheme, or via an explicit
+ * data-theme attribute (the showcase's dark/light toggle, for jury screenshots — forces a
+ * palette regardless of the machine's actual OS preference).
+ * Component styles MUST consume the --air-* tokens only — never hardcode colors.
+ * NOTE: starting palette — pull the site's exact green before store launch (see plan §Deployment
+ * Checklist). Every hex below lives in exactly ONE place — the raw values in this base :root
+ * rule — so that edit repaints the shipped popup (which never sets data-theme) and the showcase
+ * (which does) identically. The two theme-selector blocks below only ever reference these vars,
+ * never a second copy of a hex.
+ */
+/* Site display font (resources/fonts/instrument-sans-latin-wght-normal.woff2), copied in
+ * verbatim for the header AIR wordmark (design.md §🧭 Zone 1). Variable font — the open
+ * weight range lets `font-weight: 900` on .halftone-air below interpolate a "black" cut
+ * without needing a second static file. */
+@font-face {
+  font-family: 'AIR Display';
+  src: url('./fonts/instrument-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* The popup WINDOW is taller than the .popup div whenever the File Report panel is open:
+   the panel is absolutely positioned, and Chrome sizes the popup to layout overflow, exposing
+   html/body behind the app. Unpainted popup chrome renders WHITE regardless of OS theme
+   (seen live 2026-08-13) — so the page itself must carry the palette, not just the app div.
+   color-scheme keeps the native scrollbar in step. */
+html,
+body {
+  margin: 0;
+  background: var(--air-bg);
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  html:not([data-theme='dark']),
+  html:not([data-theme='dark']) body {
+    color-scheme: light;
+  }
+}
+
+:root {
+  /* Dark is the unconditional default: shipped popup on a dark-preference OS, or any consumer
+     with no data-theme attribute and no OS light preference, or data-theme="dark" explicitly
+     (the media query below excludes that case, so this base value is left standing — no
+     separate :root[data-theme='dark'] block is needed). */
+  --air-bg: #0b0f0e;
+  --air-surface-2: #161d1b;
+  --air-green: #00c46a;
+  --air-green-dim: #0a7a47;
+  --air-amber: #e0a82e;
+  --air-red: #e5484d;
+  --air-text: #e6f2ec;
+  --air-text-muted: #8aa39a;
+
+  /* Header AIR wordmark's halftone dot pattern — mapped to the green family (design.md
+     feedback) rather than the site's ink-dark dot, since the mark sits on the popup's own
+     dark surface, not the site's light paper. References --air-green so it moves with the
+     theme automatically instead of being a third hardcoded copy of the brand color. */
+  --air-halftone-dot: var(--air-green);
+  --air-font-display: 'AIR Display', ui-sans-serif, system-ui, sans-serif;
+
+  /* Design-jury round 1 (professional §"Increase halftone logo chip border contrast"):
+     the logo chip's border previously reused --air-surface-2, i.e. the SAME value as
+     adjacent panel/track backgrounds — a border that matches its neighbors' fill is
+     indistinguishable from no border at all. A translucent white hairline reads as a
+     border regardless of what surface color sits behind it. */
+  --air-border-hairline: rgba(255, 255, 255, 0.18);
+
+  /* Light palette's raw hexes — defined once, referenced by var() from both places light can
+     activate (OS-preference default below, and the forced override below that). */
+  --air-light-bg: #f4f8f6;
+  --air-light-surface-2: #e4ece8;
+  --air-light-green: #00a85b;
+  --air-light-green-dim: #0a7a47;
+  --air-light-amber: #b3821f;
+  --air-light-red: #c93338;
+  --air-light-text: #0b1a15;
+  --air-light-text-muted: #4d6259;
+  --air-light-border-hairline: rgba(11, 26, 21, 0.16);
+}
+
+@media (prefers-color-scheme: light) {
+  /* Shipped popup's light path (it never sets data-theme, so :not([data-theme='dark']) always
+     matches for it). Also covers the showcase's default light OS + no explicit override case. */
+  :root:not([data-theme='dark']) {
+    --air-bg: var(--air-light-bg);
+    --air-surface-2: var(--air-light-surface-2);
+    --air-green: var(--air-light-green);
+    --air-green-dim: var(--air-light-green-dim);
+    --air-amber: var(--air-light-amber);
+    --air-red: var(--air-light-red);
+    --air-text: var(--air-light-text);
+    --air-text-muted: var(--air-light-text-muted);
+    --air-border-hairline: var(--air-light-border-hairline);
+  }
+}
+
+:root[data-theme='light'] {
+  /* Forces light regardless of OS preference — needed so the showcase toggle works on a
+     machine whose OS is set to dark. Same --air-light-* vars as the media block above, never
+     a hardcoded hex, so it cannot drift from it. */
+  --air-bg: var(--air-light-bg);
+  --air-surface-2: var(--air-light-surface-2);
+  --air-green: var(--air-light-green);
+  --air-green-dim: var(--air-light-green-dim);
+  --air-amber: var(--air-light-amber);
+  --air-red: var(--air-light-red);
+  --air-text: var(--air-light-text);
+  --air-text-muted: var(--air-light-text-muted);
+  --air-border-hairline: var(--air-light-border-hairline);
+}
+
+/* design.md §🎨: tabular-nums everywhere a number can change width. */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Global Constraint: accessibility is not optional — kill every animation/transition
+   for users who asked for reduced motion, extension-wide (not just the components that
+   remembered to gate their own JS). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

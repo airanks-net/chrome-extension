@@ -1,0 +1,19 @@
+{
+  "data": {
+    "type": "domain",
+    "hostname": "never-seen-before.example",
+    "tracked": false,
+    "air_score": 0,
+    "percentile": null,
+    "occurrences": 0,
+    "phrases_count": 0,
+    "brands_count": 0,
+    "summary": null,
+    "summary_generated_at": null,
+    "ai_files": {
+      "status": "pending"
+    },
+    "scores_computed_at": null
+  },
+  "meta": { "dataset_version": "v-cobalt" }
+}

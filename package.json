@@ -1,0 +1,39 @@
+{
+  "name": "air-toolbar",
+  "description": "AIR Toolbar by airanks — AI optimization in your browser: shows any site's AI Visibility Rank, its LLM/AI files, and who AI cites it alongside.",
+  "private": true,
+  "version": "1.1.2",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "dev:firefox": "wxt -b firefox",
+    "build": "wxt build",
+    "build:firefox": "wxt build -b firefox",
+    "zip": "wxt zip",
+    "zip:firefox": "wxt zip -b firefox",
+    "test": "vue-tsc --noEmit && vitest run",
+    "test:watch": "vitest",
+    "showcase": "vite dev entrypoints/showcase",
+    "e2e": "playwright test",
+    "compile": "vue-tsc --noEmit",
+    "postinstall": "wxt prepare"
+  },
+  "dependencies": {
+    "vue": "^3.5.29"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@vitejs/plugin-vue": "^6.0.8",
+    "@vue/test-utils": "^2.4.11",
+    "@webext-core/fake-browser": "^2.0.1",
+    "@webext-core/match-patterns": "^2.0.0",
+    "@wxt-dev/module-vue": "^1.0.3",
+    "happy-dom": "^20.11.2",
+    "playwright": "^1.62.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.1.5",
+    "vitest": "^4.1.10",
+    "vue-tsc": "^3.2.5",
+    "wxt": "^0.21.3"
+  }
+}

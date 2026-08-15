@@ -1,0 +1,34 @@
+{
+  "data": {
+    "type": "domain",
+    "hostname": "wirecutter.com",
+    "tracked": true,
+    "air_score": 9,
+    "percentile": 0.9231,
+    "occurrences": 412,
+    "phrases_count": 87,
+    "brands_count": 143,
+    "summary": "Wirecutter is a product-recommendation publication owned by The New York Times that rigorously tests everyday gear — from kitchen equipment to electronics — and publishes a single best-in-class pick per category, supported by hands-on testing notes and long-term updates.",
+    "summary_generated_at": "2026-08-12T14:00:00+00:00",
+    "ai_files": {
+      "status": "checked",
+      "llms_txt": true,
+      "llms_full_txt": false,
+      "ai_txt": false,
+      "ai_plugin_json": false,
+      "sitemap_xml": true,
+      "robots_txt": true,
+      "robots_ai_agents": {
+        "GPTBot": "blocked",
+        "OAI-SearchBot": "allowed",
+        "ClaudeBot": "allowed",
+        "PerplexityBot": "partial"
+      },
+      "json_ld": true,
+      "json_ld_types": ["Organization", "Product", "FAQPage"],
+      "checked_at": "2026-08-12T14:00:00+00:00"
+    },
+    "scores_computed_at": "2026-08-12T13:30:00+00:00"
+  },
+  "meta": { "dataset_version": "v-cobalt" }
+}

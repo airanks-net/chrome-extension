@@ -1,0 +1,19 @@
+{
+  "data": {
+    "type": "domain",
+    "hostname": "freshly-hydrating.example",
+    "tracked": true,
+    "air_score": 6,
+    "percentile": 0.612,
+    "occurrences": 38,
+    "phrases_count": 12,
+    "brands_count": 21,
+    "summary": null,
+    "summary_generated_at": null,
+    "ai_files": {
+      "status": "pending"
+    },
+    "scores_computed_at": "2026-08-12T13:30:00+00:00"
+  },
+  "meta": { "dataset_version": "v-cobalt" }
+}
